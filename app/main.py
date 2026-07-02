@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine
 from app import models
-from app.routers import products, orders
+from app.routers import products, orders, auth
 
 models.Product.__table__.create(bind=engine, checkfirst=True)
 models.Order.__table__.create(bind=engine, checkfirst=True)
@@ -24,6 +24,7 @@ app.add_middleware(
 
 app.include_router(products.router)
 app.include_router(orders.router)
+app.include_router(auth.router)
 
 @app.get("/")
 def root():
